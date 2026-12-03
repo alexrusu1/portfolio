@@ -150,6 +150,42 @@ tailwind.config = {
     transition: border-color 0.2s ease, color 0.2s ease;
   }
   #lightbox .lightbox-arrow:hover, #lightbox .lightbox-close:hover { border-color: #3BB98A; color: #3BB98A; }
+
+  /* ---- Print / PDF export ---- */
+  @page { size: letter; margin: 0.4in; }
+  .print-only { display: none; }
+  @media print {
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #F3F4F2; }
+    .print-only { display: flex; }
+    p.print-only { display: block; }
+    header.sticky, #lightbox, .play-badge, .model-badge, footer#contact { display: none !important; }
+    a[href="resume.pdf"] { display: none !important; }
+    #top { padding-top: 0 !important; padding-bottom: 1rem !important; }
+    #top h1 { font-size: 3.5rem !important; }
+    #top .mt-10 { margin-top: 1.25rem !important; }
+    #top .mt-8 { margin-top: 1rem !important; }
+    #skills > div, #projects > div { padding-top: 1.1rem !important; padding-bottom: 0.5rem !important; }
+    #skills .mb-8, #projects .mb-10 { margin-bottom: 0.9rem !important; }
+    #skills .gap-y-8 { row-gap: 0.9rem !important; }
+    #skills .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    #projects .space-y-10 > * + * { margin-top: 1.25rem !important; }
+    article { padding: 1.1rem 1.25rem !important; }
+    article p.leading-relaxed, article li { font-size: 0.86rem; line-height: 1.4 !important; }
+    article .space-y-2 > * + * { margin-top: 0.35rem !important; }
+    article .mt-6 { margin-top: 0.9rem !important; }
+    article .mt-7 { margin-top: 1rem !important; }
+    article .mb-6 { margin-bottom: 0.9rem !important; }
+    .build-step { break-inside: avoid; }
+    article .grid.sm\:grid-cols-2 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    .build-step.sm\:col-span-3 { grid-column: auto !important; }
+    article .grid.sm\:grid-cols-3 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; row-gap: 0.9rem !important; }
+    article .spec-label { break-after: avoid; }
+    .gallery-thumb img { aspect-ratio: 4 / 3; }
+    .gallery-thumb-portrait img { aspect-ratio: 4 / 3 !important; object-position: center 35%; }
+    .gallery-thumb { cursor: auto; }
+    .gallery-thumb img { transition: none; }
+  }
 </style>
 </head>
 <body class="bg-paper text-ink antialiased">
@@ -207,7 +243,12 @@ tailwind.config = {
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.68h-3.56V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56z"/></svg>
       LinkedIn ↗
     </a>
+    <a href="https://alexrusu1.github.io/portfolio/resume.pdf" class="print-only items-center gap-2 border border-ink px-5 py-2.5 font-mono text-xs tracking-widest uppercase">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      Resume ↗
+    </a>
   </div>
+  <p class="print-only mt-4 font-mono text-[0.68rem] tracking-wider text-ink/60">Want to see the demo videos and interactive 3D models? Visit the live website: <a href="https://alexrusu1.github.io/portfolio/" class="underline text-mask">alexrusu1.github.io/portfolio ↗</a></p>
 </section>
 
 <!-- ============ SKILLS ============ -->
